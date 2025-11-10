@@ -12,7 +12,44 @@
                     <a class="nav-link aria-current="page" href="{{ route('homepage') }}">Home</a>
                 </li>
                 
+                {{-- LINK TUTTI GLI ARTICOLI --}}
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="{{ route('article.index') }}">Tutti gli articoli</a>
+                </li>
+                
+                {{-- DROPDOWN CATEGORIE AGGIORNATO CON ROUTE CORRETTO --}}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Categorie
+                    </a>
+                    <ul class="dropdown-menu">
+                        @foreach ($categories as $category)
+                            <li><a class="dropdown-item"
+                                href="{{ route('byCategory', ['category' => $category]) }}">{{ $category->name }}</a>
+                            </li>
+                            @if (!$loop->last)
+                                <hr class="dropdown-divider">
+                            @endif
+                        @endforeach
+                    </ul>
+                </li>
+                {{-- FINE DROPDOWN CATEGORIE --}}
+
                 @auth
+                    {{-- LINK ZONA REVISORE AGGIUNTO QUI --}}
+                   @if (Auth::user()->is_revisor)
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-outline-success btn-sm position-relative w-sm-25"
+                            href="{{ route('revisor.index') }}">Zona revisore
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    {{ \App\Models\Article::toBeRevisedCount() }}
+                                </span>
+                            </a>
+                        </li>
+                        @endif
+                    {{-- FINE ZONA REVISORE --}}
+
                     {{-- Dropdown per Utente Autenticato --}}
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
